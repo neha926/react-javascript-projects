@@ -17,15 +17,14 @@ const PORT = process.env.PORT || 4000;
 const URI = process.env.MongoDBURI;
 
 // connect to mongoDB
-try {
-    mongoose.connect(URI, {
-        useNewUrlParser: true,
-        useUnifiedTopology: true,
+console.log("MongoDB URI in index.js is:", URI);
+mongoose.connect(URI)
+    .then(() => {
+        console.log("Connected to mongoDB successfully to database:", mongoose.connection.db.databaseName);
+    })
+    .catch((error) => {
+        console.log("Error connecting to mongoDB: ", error);
     });
-    console.log("Connected to mongoDB");
-} catch (error) {
-    console.log("Error: ", error);
-}
 
 // defining routes
 app.use("/book", bookRoute);

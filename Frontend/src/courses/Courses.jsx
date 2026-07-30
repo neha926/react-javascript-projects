@@ -1,7 +1,7 @@
 import React from "react";
-import Navbar from "../components/Navbar";
-import Course from "../components/Course";
-import Footer from "../components/Footer";
+import Navbar from "../Components/Navbar"
+import Course from "../Components/Course";
+import Footer from "../Components/Footer";
 function Courses() {
   return (
     <>
